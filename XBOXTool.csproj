@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>XBOXTool</AssemblyName>
+    <RootNamespace>XBOXTool</RootNamespace>
+    <Version>1.0.0</Version>
+    <Description>Strumento non ufficiale per riparare i componenti di gioco Xbox su PC</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\XBOXTool.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>it</SatelliteResourceLanguages>
+    <!-- Niente percorsi del PC di chi compila dentro l'eseguibile -->
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+  </PropertyGroup>
+  <!-- Versione portable: un solo file con .NET incluso (dotnet publish -c Release -p:Portable=true -o dist) -->
+  <PropertyGroup Condition="'$(Portable)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
+    <Resource Include="Assets\XBOXTool.ico" />
+    <Resource Include="Assets\Logo.png" />
+  </ItemGroup>
+</Project>

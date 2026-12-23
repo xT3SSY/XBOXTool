@@ -1,0 +1,78 @@
+<Window x:Class="XBOXTool.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="XBOXTool" Icon="Assets/XBOXTool.ico" Width="980" Height="866" MinWidth="860" MinHeight="620" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}" FontFamily="Segoe UI Variable Text, Segoe UI" UseLayoutRounding="True">
+  <Grid>
+    <Grid x:Name="Main" Margin="28,22,28,20">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+      <DockPanel Margin="0,0,0,18">
+        <Border x:Name="AdminBadge" DockPanel.Dock="Right" VerticalAlignment="Center" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="12,4">
+          <TextBlock x:Name="AdminText" FontSize="12" Foreground="{StaticResource Muted}"/></Border>
+        <Image Source="Assets/Logo.png" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+          <TextBlock Text="XBOXTool" FontSize="22" FontWeight="Bold"/>
+          <TextBlock Text="Ripara i giochi Xbox su PC" FontSize="13" Foreground="{StaticResource Muted}"/></StackPanel>
+      </DockPanel>
+
+      <Border Grid.Row="1" CornerRadius="16" Padding="24,20" Margin="0,0,0,20" BorderThickness="1" BorderBrush="#2B6B43">
+        <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1B4A2D"/><GradientStop Color="#12291C" Offset="1"/></LinearGradientBrush></Border.Background>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+            <TextBlock x:Name="StatusTitle" Text="Controllo in corso" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            <TextBlock x:Name="StatusText" Margin="0,4,0,0" Foreground="#C9E2D2" TextWrapping="Wrap" MaxHeight="110" TextTrimming="CharacterEllipsis"/></StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="CheckBtn" Content="Controlla di nuovo" Style="{StaticResource Btn}" Click="Check_Click"/>
+            <Button x:Name="RepairBtn" Content="Ripara" Style="{StaticResource Primary}" Margin="10,0,0,0" MinWidth="120" Click="Repair_Click"/>
+            <Button x:Name="CancelBtn" Content="Annulla" Style="{StaticResource Btn}" Visibility="Collapsed" Click="Cancel_Click"/></StackPanel>
+          <ProgressBar x:Name="Bar" Grid.Row="1" Grid.ColumnSpan="2" Height="5" Margin="0,16,0,0" Foreground="{StaticResource Green}" Background="#0E2417" BorderThickness="0" Visibility="Hidden"/>
+        </Grid>
+      </Border>
+
+      <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-8,0">
+        <StackPanel>
+          <TextBlock Text="Stato dei componenti" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+          <ItemsControl x:Name="Checks" Focusable="False">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate><DataTemplate>
+                <Border Background="{StaticResource Card}" CornerRadius="10" Padding="14,8" Margin="0,0,8,8">
+                  <DockPanel>
+                    <Border Width="24" Height="24" CornerRadius="12" Background="{Binding Fill}" VerticalAlignment="Center"><TextBlock Text="{Binding Glyph}" FontFamily="Segoe UI Symbol" FontSize="13" FontWeight="Bold" Foreground="#06210F" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                    <StackPanel Margin="12,0,0,0"><TextBlock Text="{Binding Name}" FontWeight="SemiBold"/><TextBlock Text="{Binding Detail}" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/></StackPanel>
+                  </DockPanel></Border></DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Text="Strumenti" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,10"/>
+          <UniformGrid x:Name="Tools" Columns="3">
+              <Button Style="{StaticResource Tool}" Click="Update_Click" AutomationProperties.Name="Aggiorna componenti"><StackPanel><TextBlock Text="Aggiorna componenti"/><TextBlock Text="Scarica le ultime versioni dallo Store" FontSize="12" FontWeight="Normal" Foreground="{StaticResource Muted}"/></StackPanel></Button>
+              <Button Style="{StaticResource Tool}" Click="Reinstall_Click" AutomationProperties.Name="Reinstalla Gaming Services"><StackPanel><TextBlock Text="Reinstalla Gaming Services"/><TextBlock Text="Pulizia completa, se Ripara non basta" FontSize="12" FontWeight="Normal" Foreground="{StaticResource Muted}"/></StackPanel></Button>
+              <Button Style="{StaticResource Tool}" Click="Store_Click" AutomationProperties.Name="Ripristina Microsoft Store"><StackPanel><TextBlock Text="Ripristina Microsoft Store"/><TextBlock Text="Se i download restano bloccati" FontSize="12" FontWeight="Normal" Foreground="{StaticResource Muted}"/></StackPanel></Button>
+              <Button Style="{StaticResource Tool}" Click="Policy_Click" AutomationProperties.Name="Sblocca Windows Update"><StackPanel><TextBlock Text="Sblocca Windows Update"/><TextBlock Text="Rimuove i criteri che lo bloccano" FontSize="12" FontWeight="Normal" Foreground="{StaticResource Muted}"/></StackPanel></Button>
+              <Button Style="{StaticResource Tool}" Click="Logs_Click" AutomationProperties.Name="Raccogli i log"><StackPanel><TextBlock Text="Raccogli i log"/><TextBlock Text="Crea uno ZIP in Documenti\XBOXTool" FontSize="12" FontWeight="Normal" Foreground="{StaticResource Muted}"/></StackPanel></Button>
+              <Button Style="{StaticResource Tool}" Click="Help_Click" AutomationProperties.Name="Guida Microsoft"><StackPanel><TextBlock Text="Guida Microsoft"/><TextBlock Text="Apre la pagina di assistenza ufficiale" FontSize="12" FontWeight="Normal" Foreground="{StaticResource Muted}"/></StackPanel></Button>
+          </UniformGrid>
+        </StackPanel>
+      </ScrollViewer>
+
+      <StackPanel Grid.Row="3" Margin="0,12,0,0">
+        <DockPanel>
+          <Button x:Name="LogBtn" DockPanel.Dock="Right" Content="Mostra dettagli" Style="{StaticResource Btn}" Height="32" FontSize="13" Padding="14,0" Click="Log_Click"/>
+          <CheckBox x:Name="Sim" Content="Simulazione: mostra cosa farebbe, senza modificare nulla" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+        </DockPanel>
+        <TextBox x:Name="LogBox" Visibility="Collapsed" Height="150" Margin="0,10,0,0" Padding="10" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                 Background="#08100B" Foreground="#BFE3CC" BorderBrush="{StaticResource Line}" FontFamily="Cascadia Mono, Consolas" FontSize="12" AutomationProperties.Name="Dettagli delle operazioni"/>
+      </StackPanel>
+    </Grid>
+
+    <Grid x:Name="Overlay" Background="#CC050B07" Visibility="Collapsed">
+      <Border Background="{StaticResource Card}" BorderBrush="#2B6B43" BorderThickness="1" CornerRadius="16" Padding="28,24" MaxWidth="540" Margin="30" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+          <TextBlock x:Name="DlgTitle" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"/>
+          <TextBlock x:Name="DlgText" Margin="0,12,0,22" Foreground="#C9E2D2" TextWrapping="Wrap" LineHeight="21"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="DlgNo" Content="No" Style="{StaticResource Btn}" MinWidth="96" Click="DlgNo_Click"/>
+            <Button x:Name="DlgYes" Content="Sì, continua" Style="{StaticResource Primary}" Margin="10,0,0,0" Click="DlgYes_Click"/></StackPanel>
+        </StackPanel></Border>
+    </Grid>
+  </Grid>
+</Window>
